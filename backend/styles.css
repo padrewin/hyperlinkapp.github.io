@@ -505,7 +505,7 @@ p {
 .highlight-opensource::after {
     content: "";
     position: absolute;
-    top: 78%;
+    top: 85%;
     transform: translateY(-50%);
     left: 0;
     right: 0;
@@ -570,6 +570,7 @@ p {
 }
 
 /* Modal styles */
+/* Modal styles */
 #story-modal {
     position: fixed;
     top: 0;
@@ -587,8 +588,7 @@ p {
     visibility: hidden;
     transition: opacity 0.3s var(--animation-timing),
                 visibility 0.3s var(--animation-timing);
-    overflow-y: auto; /* Allow scrolling within the modal if needed */
-    padding: 1.5rem;  /* Add padding for mobile */
+    padding: 1rem;
 }
 
 #story-modal.visible {
@@ -598,9 +598,8 @@ p {
 
 .modal-content {
     background-color: #262220;
-    max-width: 500px;
     width: 100%;
-    margin: auto; /* Center vertically when scrolling */
+    margin: auto;
     border-radius: 1rem;
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
     border: 1px solid var(--border-color);
@@ -609,9 +608,12 @@ p {
     opacity: 0;
     transition: transform 0.5s var(--animation-timing),
                 opacity 0.5s var(--animation-timing);
-    max-height: 90vh; /* Limit height on smaller screens */
     display: flex;
     flex-direction: column;
+    
+    /* Base size for mobile */
+    max-width: 400px;
+    max-height: 80vh;
 }
 
 #story-modal.visible .modal-content {
@@ -623,18 +625,18 @@ p {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.25rem 1.5rem;
+    padding: 0.85rem 1.25rem;
     border-bottom: 1px solid var(--border-color);
     position: sticky;
     top: 0;
-    background-color: #262220; /* Match modal background */
-    z-index: 2; /* Ensure header stays on top when scrolling */
+    background-color: #262220;
+    z-index: 2;
 }
 
 .modal-title {
     display: flex;
     align-items: center;
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     font-weight: 700;
     margin: 0;
 }
@@ -655,9 +657,6 @@ p {
     justify-content: center;
     border-radius: 50%;
     transition: all 0.2s var(--animation-timing);
-    position: sticky;
-    top: 1.25rem;
-    right: 1.5rem;
 }
 
 .close-button:hover {
@@ -666,37 +665,127 @@ p {
 }
 
 .close-button svg {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.1rem;
+    height: 1.1rem;
 }
 
 .modal-body {
-    padding: 1.5rem;
-    overflow-y: auto; /* Allow scrolling of content */
+    padding: 1.25rem;
+    overflow-y: auto;
     flex: 1;
+    
+    /* Hide scrollbar while keeping functionality */
+    /* For Firefox */
+    scrollbar-width: none;
+    
+    /* For IE and Edge */
+    -ms-overflow-style: none;
+    
+    /* Ensure smooth scrolling behavior */
+    scroll-behavior: smooth;
+    
+    /* Add some overscroll room */
+    overscroll-behavior: contain;
+}
+
+/* For Webkit browsers (Chrome, Safari, Opera, Brave, Arc) */
+.modal-body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+    background: transparent;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: transparent;
+    width: 0;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: transparent;
+    width: 0;
 }
 
 #typing-text {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    min-height: 250px;
+    font-size: 0.95rem;
+    line-height: 1.65;
     white-space: pre-line;
     color: rgba(255, 255, 255, 0.9);
     letter-spacing: -0.015em;
+    margin: 0;
+    padding-bottom: 15px; /* Add this line for better scrolling experience */
 }
-
 /* Hide modal by default */
 .hidden {
     display: none !important;
 }
 
-/* Responsive adjustments */
-@media (max-height: 600px) {
+/* Responsive adjustments for tablets */
+@media (min-width: 768px) {
     .modal-content {
-        max-height: 85vh;
+        max-width: 450px; /* Slightly narrower */
+        max-height: 550px; /* Taller on tablets */
+    }
+    
+    #typing-text {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+}
+
+/* Responsive adjustments for desktop */
+@media (min-width: 1024px) {
+    .modal-content {
+        max-width: 480px; /* Narrower width */
+        max-height: 650px; /* Taller height */
     }
     
     .modal-body {
-        max-height: calc(85vh - 70px); /* Subtract header height */
+        padding: 1.5rem;
     }
+    
+    #typing-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+}
+
+/* Responsive adjustments for large desktop */
+@media (min-width: 1440px) {
+    .modal-content {
+        max-width: 500px; /* Still relatively narrow */
+        max-height: 750px; /* Even taller for big screens */
+    }
+    
+    #typing-text {
+        font-size: 1.15rem;
+    }
+}
+
+/* For very small screens */
+@media (max-height: 500px) {
+    .modal-content {
+        max-height: 75vh;
+    }
+    
+    .modal-header {
+        padding: 0.75rem 1rem;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    #typing-text {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+}
+
+/* Add this to your CSS file */
+.fa-apple {
+    font-size: 0.9em; /* Slightly smaller than the text */
+    margin-right: 0.15em; /* Small space between icon and "Mac" */
+    position: relative;
+    top: -0.05em; /* Slight vertical adjustment if needed */
 }

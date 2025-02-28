@@ -1,5 +1,42 @@
 // Wait for the DOM to be fully loaded
 document.addEventListener('DOMContentLoaded', function() {
+
+// Console message for curious humans
+const consoleStyles = [
+    'font-size: 18px',
+    'font-weight: bold',
+    'color: #e8a4fde6',
+    'background-color: #1c1917',
+    'padding: 10px 20px',
+    'border-radius: 5px',
+    'border: 2px solid #fb923c',
+    'text-shadow: 0 1px 1px rgba(0,0,0,0.2)',
+    'text-align: center',    // This doesn't actually work in console, but we'll use padding
+    'display: block',        // Also doesn't work, but helps conceptually
+    'width: 100%'           // Also doesn't work, but helps conceptually
+].join(';');
+
+// Helper function to center text
+function centerText(text, width = 50) {
+    const padding = Math.max(0, Math.floor((width - text.length) / 2));
+    return ' '.repeat(padding) + text;
+}
+
+// Main heading
+console.log('%cDo you like Hyperlink?', consoleStyles);
+
+// Add a decorative divider
+console.log('%c' + centerText('✨ ✨ ✨', 40), 'font-size: 16px; color: #fb923c;');
+
+// Subheadings
+const subStyle = 'font-size: 14px; color: #fed7aa;';
+console.log('%c' + centerText('Happy to have you explore under the hood!'), subStyle);
+console.log('%c' + centerText('Find any interesting bugs?'), subStyle);
+console.log('%c' + centerText('You can report them on my GitHub or Discord'), subStyle);
+
+// Add a decorative divider
+console.log('%c' + centerText('✨ ✨ ✨', 40), 'font-size: 16px; color: #fb923c;');
+
     // Header scroll effect
     const header = document.getElementById('header');
     
@@ -60,7 +97,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initStoryModal();
 });
 
-// Story modal functionality
+// Add this to your initStoryModal function
 function initStoryModal() {
     const storyButton = document.querySelector('.story-button');
     const modal = document.getElementById('story-modal');
@@ -75,13 +112,43 @@ function initStoryModal() {
     // The story content
     const storyContent = `Hyperlink was born in a moment of transition.
 
-Moving from Arc browser to Safari, I missed the simple joy of instantly copying a URL with ⇧⌘C. This small feature had quietly woven itself into my daily rhythm.
-
-Safari, despite its elegance, lacked this subtle convenience. Rather than adapt to its absence, I created a solution that would follow me across any browser.
-
-Hyperlink emerged as a bridge—a lightweight, unobtrusive tool bringing universal functionality to every browsing experience.
-
-Welcome to a new way of experiencing your Mac.`;
+    Moving from Arc browser to Safari, I missed the simple joy of instantly copying a URL with ⇧⌘C. This small feature had quietly woven itself into my daily rhythm.
+    
+    Safari, despite its elegance, lacked this subtle convenience. Rather than adapt to its absence, I created a solution that would follow me across any browser.
+    
+    Hyperlink emerged as a bridge—a lightweight, unobtrusive tool bringing universal functionality to every browsing experience.
+    
+    Welcome to a new way of experiencing your <i class="fa-brands fa-apple"></i>Mac.`;
+    
+    // Calculate optimal modal size based on screen dimensions and content
+    function calculateOptimalModalSize() {
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const modalContent = modal.querySelector('.modal-content');
+        
+        // Determine if we're on mobile, tablet, or desktop
+        if (viewportWidth < 768 || viewportHeight < 600) {
+            // Mobile or small screen: compact size
+            modalContent.style.maxHeight = `${Math.min(450, viewportHeight * 0.8)}px`;
+        } else if (viewportWidth < 1024) {
+            // Tablet: medium size
+            modalContent.style.maxHeight = `${Math.min(550, viewportHeight * 0.85)}px`;
+        } else {
+            // Desktop: prioritize height expansion rather than width
+            // Calculate approximate text height based on narrower width (around 40-45 chars per line)
+            const textLength = storyContent.length;
+            const lines = textLength / 40; // Fewer chars per line with narrower width
+            const textHeight = lines * 35; // Rough pixel height per line with spacing
+            
+            // Set height based on content with some padding
+            const contentHeight = textHeight + 150; // 150px for padding, header, etc.
+            const maxHeight = Math.min(contentHeight, viewportHeight * 0.9);
+            
+            // Force narrower width by setting a max-width inline
+            modalContent.style.maxWidth = viewportWidth >= 1440 ? '500px' : '480px';
+            modalContent.style.maxHeight = `${maxHeight}px`;
+        }
+    }
     
     // Function to lock background scrolling
     function lockBackgroundScroll() {
@@ -131,6 +198,7 @@ Welcome to a new way of experiencing your Mac.`;
                 
                 // Small delay to ensure proper transition
                 setTimeout(() => {
+                    calculateOptimalModalSize();
                     lockBackgroundScroll();
                     modal.classList.add('visible');
                     
@@ -143,6 +211,13 @@ Welcome to a new way of experiencing your Mac.`;
             }
         });
     }
+    
+    // Update modal size on window resize
+    window.addEventListener('resize', function() {
+        if (!modal.classList.contains('hidden')) {
+            calculateOptimalModalSize();
+        }
+    });
     
     // Function to close the modal - consolidated for reuse
     function closeModal() {
@@ -183,29 +258,93 @@ Welcome to a new way of experiencing your Mac.`;
         }
     });
     
-    // Typing animation function with proper cleanup
-    function typingAnimation(text) {
-        let i = 0;
-        typingText.textContent = '';
-        const speed = 30; // typing speed in milliseconds
-        isTyping = true;
+// Enhanced typing animation function with auto-scrolling
+function typingAnimation(text) {
+    let i = 0;
+    typingText.innerHTML = ''; // Use innerHTML instead of textContent
+    const speed = 30; // typing speed in milliseconds
+    isTyping = true;
+    
+    // Variables to track user scrolling
+    let userScrolled = false;
+    let autoScrollPaused = false;
+    const modalBody = document.querySelector('.modal-body');
+    
+    // Add scroll event listener to detect manual user scrolling
+    modalBody.addEventListener('scroll', function() {
+        // Calculate if we're not at the bottom
+        const isAtBottom = modalBody.scrollHeight - modalBody.scrollTop <= modalBody.clientHeight + 50;
         
-        function type() {
-            // Only continue if we're still typing (not interrupted)
-            if (i < text.length && isTyping) {
-                typingText.textContent += text.charAt(i);
-                i++;
-                
-                // Add a slightly longer pause at the end of sentences
-                if (text.charAt(i-1) === '.' && i < text.length && text.charAt(i) === '\n') {
-                    typingTimeout = setTimeout(type, speed * 10);
-                } else {
-                    typingTimeout = setTimeout(type, speed);
-                }
-            }
+        // If not typing or already at the bottom, ignore
+        if (!isTyping) return;
+        
+        // User has scrolled away from bottom - pause auto-scroll
+        if (!isAtBottom && !autoScrollPaused) {
+            userScrolled = true;
+            autoScrollPaused = true;
         }
         
-        // Start the typing animation
-        type();
+        // User has scrolled back to bottom - resume auto-scroll
+        if (isAtBottom && autoScrollPaused) {
+            userScrolled = false;
+            autoScrollPaused = false;
+        }
+    }, { passive: true });
+    
+    // Function to scroll to the bottom smoothly
+    function scrollToBottom() {
+        if (userScrolled) return; // Don't auto-scroll if user has manually scrolled
+        
+        modalBody.scrollTo({
+            top: modalBody.scrollHeight,
+            behavior: 'smooth'
+        });
     }
+    
+    function type() {
+        // Only continue if we're still typing (not interrupted)
+        if (i < text.length && isTyping) {
+            // Check if we're at the beginning of an HTML tag
+            if (text.charAt(i) === '<') {
+                // Find the end of the tag
+                const tagEnd = text.indexOf('>', i);
+                if (tagEnd !== -1) {
+                    // Add the entire tag at once
+                    typingText.innerHTML += text.substring(i, tagEnd + 1);
+                    i = tagEnd + 1;
+                    
+                    // Scroll to show the latest text
+                    scrollToBottom();
+                    
+                    typingTimeout = setTimeout(type, 0); // Continue immediately
+                    return;
+                }
+            }
+            
+            // Normal character, add it
+            typingText.innerHTML += text.charAt(i);
+            i++;
+            
+            // Scroll at appropriate intervals (not every character to avoid jerky movement)
+            if (i % 3 === 0) {
+                scrollToBottom();
+            }
+            
+            // Add a slightly longer pause at the end of sentences
+            if (text.charAt(i-1) === '.' && i < text.length && text.charAt(i) === '\n') {
+                typingTimeout = setTimeout(type, speed * 10);
+            } else {
+                typingTimeout = setTimeout(type, speed);
+            }
+        } else if (isTyping) {
+            // Typing is complete, final scroll to bottom
+            scrollToBottom();
+        }
+    }
+    
+    // Start the typing animation after a small delay to ensure the modal is fully visible
+    setTimeout(() => {
+        type();
+    }, 100);
+}
 }
