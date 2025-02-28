@@ -18,13 +18,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initial check in case the page is loaded scrolled
     handleScroll();
     
-    // Download button functionality
-    const downloadCard = document.querySelector('.download-card');
+    // Download button functionality - only apply to the button, not the whole card
     const downloadButton = document.querySelector('.download-button');
     
-    if (downloadCard && downloadButton) {
+    if (downloadButton) {
         // Track download clicks for analytics (optional)
-        downloadCard.addEventListener('click', function(e) {
+        downloadButton.addEventListener('click', function(e) {
             // You can add analytics tracking code here
             console.log('Download initiated');
             
@@ -35,4 +34,25 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 150);
         });
     }
+    
+    // Detect system color scheme preference for disk icon
+    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    
+    function updateTheme(isDark) {
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        
+        // Optional: Dynamically update the disk icon image
+        const diskIcon = document.querySelector('.disk-icon');
+        if (diskIcon) {
+            diskIcon.src = isDark ? '/assets/disk-icon-dark.png' : '/assets/disk-icon-light.png';
+        }
+    }
+    
+    // Set initial theme
+    updateTheme(prefersDarkScheme.matches);
+    
+    // Listen for changes in color scheme preference
+    prefersDarkScheme.addEventListener('change', (event) => {
+        updateTheme(event.matches);
+    });
 });
