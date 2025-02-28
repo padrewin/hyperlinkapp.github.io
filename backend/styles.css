@@ -1,27 +1,14 @@
 /* Base styles */
 :root {
-    --background-color: #fff0df;
-    --text-color: #292524;
-    --accent-color: #f97316;
-    --accent-light: #fdba74;
-    --accent-dark: #c2410c;
-    --border-color: rgba(67, 20, 7, 0.08);
-    --shadow-color: rgba(67, 20, 7, 0.15);
-    --hover-color: rgba(67, 20, 7, 0.05);
+    --background-color: #1c1917;
+    --text-color: #fff0df;
+    --accent-color: #fb923c;
+    --accent-light: #fed7aa;
+    --accent-dark: #ea580c;
+    --border-color: rgba(255, 240, 223, 0.1);
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --hover-color: rgba(255, 240, 223, 0.05);
     --animation-timing: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background-color: #1c1917;
-        --text-color: #fff0df;
-        --accent-color: #fb923c;
-        --accent-light: #fed7aa;
-        --accent-dark: #ea580c;
-        --border-color: rgba(255, 240, 223, 0.1);
-        --shadow-color: rgba(0, 0, 0, 0.3);
-        --hover-color: rgba(255, 240, 223, 0.05);
-    }
 }
 
 * {
@@ -44,13 +31,7 @@ body {
 }
 
 ::selection {
-    background-color: rgba(67, 20, 7, 0.1);
-}
-
-@media (prefers-color-scheme: dark) {
-    ::selection {
-        background-color: rgba(255, 240, 223, 0.1);
-    }
+    background-color: rgba(255, 240, 223, 0.1);
 }
 
 /* Header styles */
@@ -80,15 +61,9 @@ header {
 }
 
 header.scrolled {
-    background-color: rgba(255, 240, 223, 0.8);
+    background-color: rgba(28, 25, 23, 0.8);
     box-shadow: 0 5px 20px var(--shadow-color);
     border-bottom: 1px solid var(--border-color);
-}
-
-@media (prefers-color-scheme: dark) {
-    header.scrolled {
-        background-color: rgba(28, 25, 23, 0.8);
-    }
 }
 
 .logo {
@@ -121,12 +96,6 @@ header.scrolled {
 
 .logo:hover .logo-icon {
     transform: scale(1.05);
-}
-
-@media (prefers-color-scheme: dark) {
-    .logo-icon {
-        border-color: var(--background-color);
-    }
 }
 
 /* Main content styles */
@@ -209,7 +178,7 @@ mark::after {
     left: 0;
     right: 0;
     height: 0.5em;
-    background-color: rgba(253, 164, 175, 0.9);
+    background-color: rgba(232, 164, 253, 0.9);
     border-radius: 0.125rem;
     z-index: -10;
 }
@@ -264,6 +233,7 @@ p {
     line-height: 1.6;
     margin: 1rem auto;
     max-width: 600px;
+    font-weight: 200; /* Lighter weight for the entire text */
 }
 
 .app-icon {
@@ -283,7 +253,7 @@ p {
     padding: 1.75rem 0 2rem;
     border-radius: 1.5rem;
     border: 2px solid var(--border-color);
-    background-color: rgba(67, 20, 7, 0.025);
+    background-color: rgba(255, 255, 255, 0.03);
     transition: transform 0.3s var(--animation-timing),
                 box-shadow 0.3s var(--animation-timing);
 }
@@ -299,10 +269,14 @@ p {
     }
 }
 
+.disk-icon-container {
+    display: block;
+    margin-bottom: 1rem;
+}
+
 .disk-icon {
     width: 8rem;
     height: 8rem;
-    margin-bottom: 1rem;
     object-fit: contain;
     user-select: none;
 }
@@ -311,47 +285,37 @@ p {
     font-size: 1.5rem;
     font-weight: 700;
     margin-bottom: 0.25rem;
+    color: #ffffff;
 }
 
 .app-name-inline {
-    font-weight: 500;
+    font-weight: 600;
     margin-right: 4px;
 }
 
 em {
     font-style: italic;
-    font-weight: 222;
+    font-weight: 200;
+    font-family: Georgia, serif; /* Fonts with more pronounced italics */
 }
 
 em-2nd {
-    font-style: bold;
+    font-style: normal;
     font-weight: 500;
 }
 
 .app-requirement {
     font-size: 1.125rem;
     font-weight: 600;
-    color: rgba(67, 20, 7, 0.6);
+    color: rgba(255, 240, 223, 0.6);
     margin-bottom: 0.25rem;
-}
-
-@media (prefers-color-scheme: dark) {
-    .app-requirement {
-        color: rgba(255, 240, 223, 0.6);
-    }
 }
 
 .app-file-info {
     display: inline-flex;
     align-items: center;
     font-weight: 600;
-    color: rgba(67, 20, 7, 0.4);
-}
-
-@media (prefers-color-scheme: dark) {
-    .app-file-info {
-        color: rgba(255, 240, 223, 0.4);
-    }
+    color: rgba(255, 240, 223, 0.4);
 }
 
 .app-file-info .dot {
@@ -359,50 +323,40 @@ em-2nd {
     width: 3px;
     height: 3px;
     margin: 0 0.375rem;
-    background-color: rgba(67, 20, 7, 0.4);
+    background-color: rgba(255, 240, 223, 0.4);
     border-radius: 50%;
 }
 
-@media (prefers-color-scheme: dark) {
-    .app-file-info .dot {
-        background-color: rgba(255, 240, 223, 0.4);
-    }
-}
-
 .download-button {
+    text-decoration: none;
     margin-top: 1.5rem;
     padding: 0.5rem 1.25rem;
     border-radius: 1rem;
     border: 2px solid var(--border-color);
     font-size: 1.125rem;
     font-weight: 700;
-    color: rgba(67, 20, 7, 0.65);
+    color: rgba(255, 255, 255, 0.6);
     transition: background-color 0.2s var(--animation-timing),
                 color 0.2s var(--animation-timing);
 }
 
-.download-card:hover .download-button {
+/* Remove card hover effect on button */
+.download-button:hover {
     background-color: var(--text-color);
     color: var(--background-color);
-}
-
-@media (prefers-color-scheme: dark) {
-    .download-card:hover .download-button {
-        background-color: var(--text-color);
-        color: var(--background-color);
-    }
 }
 
 /* Footer styling */
 footer {
     background-color: #1c1917;
-    padding: 0.75rem 0;
+    padding-top: 0.125rem;
+    padding-bottom: 0.75rem;
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    box-sizing: border-box; /* Include padding in width calculation */
+    box-sizing: border-box;
 }
 
 .brand-watermark {
@@ -465,8 +419,10 @@ footer {
 }
 
 .download-button:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: white;
+    background-color: var(--text-color);
+    color: var(--background-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 /* Additional styles for the card content */
@@ -491,13 +447,6 @@ footer {
     background-color: rgba(255, 255, 255, 0.4);
     border-radius: 50%;
     display: inline-block;
-}
-
-.app-name {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 0.5rem;
 }
 
 /* Help text below download card */
@@ -531,4 +480,37 @@ p {
     to {
         opacity: 1;
     }
+}
+
+/* Add these styles to your CSS file to make the open-source highlight match Mac */
+
+.opensource-note {
+    margin-top: 1rem;
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 200;
+}
+
+.highlight-opensource {
+    position: relative;
+    display: inline-block;
+    background-color: transparent;
+    padding-right: 0.25rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.highlight-opensource::after {
+    content: "";
+    position: absolute;
+    top: 78%;
+    transform: translateY(-50%);
+    left: 0;
+    right: 0;
+    height: 0.5em;
+    background-color: rgba(232, 164, 253, 0.9);
+    border-radius: 0.125rem;
+    z-index: -10;
 }
