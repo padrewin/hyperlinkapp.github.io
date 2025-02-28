@@ -28,9 +28,11 @@
     
     <!-- Stylesheets -->
     <link rel="stylesheet" href="/backend/styles.css?v=32f65fa1">
-</head>
-<body>
-    <header id="header">
+
+    
+<!-- Replace your existing header with this -->
+<header id="header">
+    <div class="header-content">
         <a href="/" class="logo">
             <div class="logo-icon">
                 <img src="/assets/hyperlinkicon.png" alt="Hyperlink App Icon" class="app-icon-img">
@@ -38,7 +40,41 @@
             Hyperlink 
             <span class="version-badge">v1.0</span>
         </a>
-    </header>
+        
+        <div class="header-actions">
+            <a class="story-button" href="#" aria-label="Hyperlink's Story">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22C17.523 22 22 17.523 22 12C22 6.477 17.523 2 12 2ZM12 4C16.418 4 20 7.582 20 12C20 16.418 16.418 20 12 20C7.582 20 4 16.418 4 12C4 7.582 7.582 4 12 4Z"/>
+                    <path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 7V12L15.5 14.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Read Hyperlink's story</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- Add this at the end of your body, before the closing </body> tag -->
+<div id="story-modal" class="hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">
+                <span class="app-icon-small">
+                    <img src="/assets/hyperlinkicon.png" alt="Hyperlink Icon">
+                </span>
+                Hyperlink's Story
+            </h3>
+            <button id="close-modal" class="close-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p id="typing-text"></p>
+        </div>
+    </div>
+</div>
     
     <main>
         <div class="container">
