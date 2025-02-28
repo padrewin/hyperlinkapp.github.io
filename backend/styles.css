@@ -510,7 +510,7 @@ p {
     left: 0;
     right: 0;
     height: 0.5em;
-    background-color: rgba(232, 164, 253, 0.9);
+    background-color: rgba(232, 164, 253, 0.902);
     border-radius: 0.125rem;
     z-index: -10;
 }
