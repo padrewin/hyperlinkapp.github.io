@@ -85,7 +85,7 @@ header.scrolled {
     height: 40px;
     margin-right: 12px;
     border-radius: 12px;
-    border: 2.5px solid var(--text-color);
+    border: 2.5px solid #ffffff;
     overflow: hidden;
     transition: transform 0.3s var(--animation-timing);
     background-color: #1c1917; /* Dark background to ensure icon visibility */
@@ -178,7 +178,7 @@ mark::after {
     left: 0;
     right: 0;
     height: 0.5em;
-    background-color: rgba(232, 164, 253, 0.9);
+    background-color: #9b4386;
     border-radius: 0.125rem;
     z-index: -10;
 }
@@ -216,7 +216,7 @@ p {
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    border: 2px solid var(--text-color);
+    border: 2px solid #ffffff;
     vertical-align: middle;
     margin: 0 5px;
     overflow: hidden;
@@ -516,7 +516,7 @@ p {
     left: 0;
     right: 0;
     height: 0.5em;
-    background-color: rgba(232, 164, 253, 0.902);
+    background-color: #9b4386;
     border-radius: 0.125rem;
     z-index: -10;
 }
