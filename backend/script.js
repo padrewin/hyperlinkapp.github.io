@@ -83,30 +83,6 @@ console.log('%c' + centerText('✨ ✨ ✨', 40), 'font-size: 16px; color: #fb92
         if (diskIcon) {
             diskIcon.src = isDark ? '/assets/disk-icon-dark.png' : '/assets/disk-icon-light.png';
         }
-        
-        // Debug and fix sponsor link visibility
-        const sponsorLink = document.querySelector('.sponsor-link');
-        if (sponsorLink) {
-            console.log('Theme updated to:', isDark ? 'dark' : 'light');
-            console.log('Sponsor link visibility before fix:', {
-                display: getComputedStyle(sponsorLink).display,
-                visibility: getComputedStyle(sponsorLink).visibility,
-                opacity: getComputedStyle(sponsorLink).opacity
-            });
-            
-            // Make the sponsor link visible without changing its appearance
-            // Only apply these if the element is currently invisible
-            if (getComputedStyle(sponsorLink).display === 'none' || 
-                getComputedStyle(sponsorLink).visibility === 'hidden' || 
-                getComputedStyle(sponsorLink).opacity === '0') {
-                
-                sponsorLink.style.display = '';  // Remove any 'display: none'
-                sponsorLink.style.visibility = 'visible';
-                sponsorLink.style.opacity = '1';
-                
-                // Don't change the fill color or other styling
-            }
-        }
     }
     
     // Set initial theme
