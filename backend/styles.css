@@ -324,15 +324,6 @@ em-2nd {
     color: rgba(255, 240, 223, 0.4);
 }
 
-.app-file-info .dot {
-    display: inline-block;
-    width: 3px;
-    height: 3px;
-    margin: 0 0.375rem;
-    background-color: rgba(255, 240, 223, 0.4);
-    border-radius: 50%;
-}
-
 .download-button {
     text-decoration: none;
     margin-top: 1.5rem;
@@ -576,7 +567,6 @@ p {
 }
 
 /* Modal styles */
-/* Modal styles */
 #story-modal {
     position: fixed;
     top: 0;
@@ -794,4 +784,30 @@ p {
     margin-right: 0.15em; /* Small space between icon and "Mac" */
     position: relative;
     top: -0.05em; /* Slight vertical adjustment if needed */
+}
+
+/* For Firefox */
+html {
+    scrollbar-width: thin; /* Makes scrollbar thinner */
+    scrollbar-color: #2a2623 transparent; /* Slightly brighter than background */
+}
+
+/* For Webkit browsers (Chrome, Safari, Edge, Opera, Brave, Arc) */
+html::-webkit-scrollbar {
+    width: 4px; /* Slim scrollbar */
+    height: 4px; /* If horizontal scrollbar appears */
+}
+
+html::-webkit-scrollbar-track {
+    background: transparent; /* Track remains hidden */
+}
+
+html::-webkit-scrollbar-thumb {
+    background: #2a2623; /* Slightly brighter than your background (#1c1917) */
+    border-radius: 10px; /* Rounded scrollbar */
+}
+
+/* Optional: Hover effect */
+html::-webkit-scrollbar-thumb:hover {
+    background: #3a3531; /* A bit brighter on hover */
 }

@@ -7,7 +7,7 @@
     <meta name="title" content="Hyperlink">
     <meta name="description" content="An entirely new way to experience Mac">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#e8a4fde6">
+    <meta name="theme-color" content="#9b4386">
     
     <!-- Open Graph Tags -->
     <meta property="og:url" content="https://hyperlink.colddev.dev/">
@@ -28,7 +28,7 @@
     <link rel="icon" href="/assets/hyperlinkicon.png">
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="/backend/styles.css?v=f22cfc4c">
+    <link rel="stylesheet" href="/backend/styles.css?v=bea578bd">
 
     <!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -41,7 +41,7 @@
                 <img src="/assets/hyperlinkicon.png" alt="Hyperlink App Icon" class="app-icon-img">
             </div>
             Hyperlink 
-            <span class="version-badge">v1.0</span>
+            <span class="version-badge" id="header-version">Loading...</span> <!-- Now dynamic -->
         </a>
         
         <div class="header-actions">
@@ -53,31 +53,31 @@
                 <span>Read Hyperlink's story</span>
             </a>
         </div>
-    </div>
-</header>
+    </header>
+    
 
-<!-- Add this at the end of your body, before the closing </body> tag -->
-<div id="story-modal" class="hidden">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h3 class="modal-title">
-                <span class="app-icon-small">
-                    <img src="/assets/hyperlinkicon.png" alt="Hyperlink Icon">
-                </span>
-                Hyperlink's Story
-            </h3>
-            <button id="close-modal" class="close-button">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-        </div>
-        <div class="modal-body">
-            <p id="typing-text"></p>
+    <!-- Add this at the end of your body, before the closing </body> tag -->
+    <div id="story-modal" class="hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <span class="app-icon-small">
+                       <img src="/assets/hyperlinkicon.png" alt="Hyperlink Icon">
+                    </span>
+                    Hyperlink's Story
+                </h3>
+                <button id="close-modal" class="close-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                   </svg>
+               </button>
+           </div>
+            <div class="modal-body">
+                <p id="typing-text"></p>
+            </div>
         </div>
     </div>
-</div>
     
     <main>
         <div class="container">
@@ -100,8 +100,8 @@
                 to your Applications folder&nbsp;<em>before</em>&nbsp;launching it.
               </div>
 
-            <div>
-                
+              <div>
+
                 <div class="download-card">
                     <picture class="disk-icon-container">
                         <source srcset="/assets/disk-icon-dark.png" media="(prefers-color-scheme: dark)">
@@ -111,12 +111,15 @@
                     <p class="app-name">Hyperlink</p>
                     <p class="app-requirement">Minimum macOS 15 Sequoia</p>
                     <p class="app-file-info">
-                        DMG <span class="dot"></span> v1.0
+                        DMG, <span id="app-size">Fetching...</span>
+                        <span class="dot"></span> <span id="latest-version">Loading...</span> <!-- New file size field -->
                     </p>
-                    <a href="https://github.com/padrewin/Hyperlink/releases/latest/download/Hyperlink.dmg" class="download-button">Download</a>
+                    <a href="#" class="download-button" id="download-link">Download</a>
                 </div>
-    
+                
             </div>
+            
+            
 
             <p class="opensource-note">
                 This is an <mark class="highlight-opensource">open-source</mark> project.
@@ -147,6 +150,8 @@
     </footer>
     
     <!-- JavaScript -->
-    <script src="/backend/script.js?v=f22cfc4c"></script>
+    <script src="/backend/appversion.js"></script>
+    <script src="/backend/modal.js"></script>
+    <script src="/backend/script.js?v=bea578bd"></script>
 </body>
 </html>
