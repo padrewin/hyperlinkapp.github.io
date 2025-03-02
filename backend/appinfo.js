@@ -12,8 +12,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         const downloadUrl = asset ? asset.browser_download_url : null;
         const fileSizeMB = asset ? (asset.size / (1024 * 1024)).toFixed(2) + " MB" : "Unknown"; // Convert size to MB
 
-        console.log(`✅ Latest Version: v${latestVersion}`);
-        console.log(`📦 File Size: ${fileSizeMB}`);
+        //console.log(`✅ Latest Version: v${latestVersion}`);
+        //console.log(`📦 File Size: ${fileSizeMB}`);
 
         // Update version in the header
         const headerVersion = document.getElementById("header-version");
