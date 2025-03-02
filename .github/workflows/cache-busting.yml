@@ -31,6 +31,8 @@ jobs:
           for file in *.html; do
             sed -i -E "s|(/backend/script.js)(\?v=[^\"']*)?|\\1?v=${HASH}|g" "$file"
             sed -i -E "s|(/backend/styles.css)(\?v=[^\"']*)?|\\1?v=${HASH}|g" "$file"
+            sed -i -E "s|(/backend/appinfo.js)(\?v=[^\"']*)?|\\1?v=${HASH}|g" "$file"
+            sed -i -E "s|(/backend/modal.js)(\?v=[^\"']*)?|\\1?v=${HASH}|g" "$file"
           done
 
       # Commit and push updated files
