@@ -45,10 +45,28 @@
         </a>
         
         <div class="header-actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light theme">
+                <!-- Moon icon (Apple-style) -->
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <!-- Sun icon (Apple-style) -->
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
             <a class="story-button" href="#" aria-label="Hyperlink's Story">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22C17.523 22 22 17.523 22 12C22 6.477 17.523 2 12 2ZM12 4C16.418 4 20 7.582 20 12C20 16.418 16.418 20 12 20C7.582 20 4 16.418 4 12C4 7.582 7.582 4 12 4Z"/>
-                    <path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 7V12L15.5 14.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 6.5v5.5l4 2.5"></path>
                 </svg>
                 <span>Read Hyperlink's story</span>
             </a>
@@ -104,15 +122,13 @@
 
                 <div class="download-card">
                     <picture class="disk-icon-container">
-                        <source srcset="/assets/disk-icon-dark.png" media="(prefers-color-scheme: dark)">
-                        <source srcset="/assets/disk-icon-light.png" media="(prefers-color-scheme: light)">
-                        <img src="/assets/disk-icon-dark.png" alt="Hyperlink Disk Icon" class="disk-icon">
+                        <img src="/assets/disk-icon-light.png" alt="Hyperlink Disk Icon" class="disk-icon" data-theme-icon="light">
                     </picture>
                     <p class="app-name">Hyperlink</p>
                     <p class="app-requirement">Minimum macOS 15 Sequoia</p>
                     <p class="app-file-info">
                         DMG, <span id="app-size">Fetching...</span>
-                        <span class="dot"></span> <span id="latest-version">Loading...</span> <!-- New file size field -->
+                        <span class="dot"></span> <span id="latest-version">Loading...</span>
                     </p>
                     <a href="#" class="download-button" id="download-link">Download</a>
                 </div>
@@ -152,6 +168,7 @@
     <!-- JavaScript -->
     <script src="/backend/appinfo.js?v=c697395b"></script>
     <script src="/backend/modal.js?v=c697395b"></script>
+    <script src="/backend/theme.js?v=c697395b"></script>
     <script src="/backend/script.js?v=5db39361"></script>
 </body>
 </html>
