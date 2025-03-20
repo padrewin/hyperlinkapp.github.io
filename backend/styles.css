@@ -9,6 +9,117 @@
     --shadow-color: rgba(0, 0, 0, 0.3);
     --hover-color: rgba(255, 240, 223, 0.05);
     --animation-timing: cubic-bezier(0.4, 0, 0.2, 1);
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --header-bg: rgba(28, 25, 23, 0.8);
+    --modal-bg: #262220;
+}
+
+/* Ultra Comprehensive Theme Transitions - Add this block here */
+*,
+*::before,
+*::after,
+html, 
+body,
+html[data-theme="light"] {
+    transition: 
+        background 0.35s var(--animation-timing),
+        background-color 0.35s var(--animation-timing),
+        color 0.35s var(--animation-timing),
+        border 0.35s var(--animation-timing),
+        border-color 0.35s var(--animation-timing),
+        border-top-color 0.35s var(--animation-timing),
+        border-right-color 0.35s var(--animation-timing),
+        border-bottom-color 0.35s var(--animation-timing),
+        border-left-color 0.35s var(--animation-timing),
+        box-shadow 0.35s var(--animation-timing),
+        text-decoration-color 0.35s var(--animation-timing),
+        fill 0.35s var(--animation-timing),
+        stroke 0.35s var(--animation-timing),
+        opacity 0.35s var(--animation-timing),
+        transform 0.35s var(--animation-timing),
+        outline-color 0.35s var(--animation-timing),
+        filter 0.35s var(--animation-timing);
+}
+
+/* Prevent transitions during initial load */
+body.preload *,
+body.preload *::before,
+body.preload *::after {
+    transition: none !important;
+}
+
+/* Existing global transition styles continue from here */
+/* Global Transition for ALL elements */
+*,
+*::before,
+*::after {
+    transition-property: 
+        background,
+        background-color,
+        color,
+        border-color,
+        fill,
+        stroke,
+        box-shadow,
+        opacity,
+        transform,
+        background-image;
+    transition-duration: var(--theme-transition-duration);
+    transition-timing-function: var(--animation-timing);
+}
+
+h1,
+h1 mark,
+h1 mark svg,
+h1 mark span,
+h1 .fa-apple {
+    transition: 
+        color 0.35s var(--animation-timing),
+        fill 0.35s var(--animation-timing),
+        opacity 0.35s var(--animation-timing);
+}
+
+/* Ensure synchronous transitions for specific download section texts */
+.download-card .text-content,
+.download-card .text-highlight,
+.highlight-opensource {
+    transition: 
+        color 0.35s var(--animation-timing),
+        opacity 0.35s var(--animation-timing),
+        background-color 0.35s var(--animation-timing);
+}
+
+.disk-icon {
+    transition: opacity 0.35s var(--animation-timing);
+}
+
+.disk-icon.icon-transitioning {
+    will-change: opacity, src;
+}
+
+/* Scrollbar transitions */
+html,
+html[data-theme="light"] {
+    scrollbar-color: currentColor transparent;
+}
+
+html::-webkit-scrollbar-thumb,
+html[data-theme="light"]::-webkit-scrollbar-thumb {
+    transition: 
+        background-color var(--theme-transition-duration) var(--animation-timing),
+        background var(--theme-transition-duration) var(--animation-timing);
+}
+
+/* Light theme variables */
+html[data-theme="light"] {
+    --background-color: #FEF1DF;
+    --text-color: #1c1917;
+    --border-color: rgba(28, 25, 23, 0.1);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --hover-color: rgba(28, 25, 23, 0.05);
+    --card-bg: rgba(0, 0, 0, 0.03);
+    --header-bg: rgba(254, 241, 223, 0.8); /* Updated to match new background */
+    --modal-bg: #f5e6d3; /* Slightly adjusted to complement the new background */
 }
 
 * {
@@ -21,8 +132,8 @@
 }
 
 body {
-    background-color: #1c1917; /* Dark background */
-    color: #fff0df; /* Light text color for dark theme */
+    background-color: var(--background-color); /* Using CSS variable */
+    color: var(--text-color); /* Using CSS variable */
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -32,6 +143,10 @@ body {
 
 ::selection {
     background-color: rgba(255, 240, 223, 0.1);
+}
+
+html[data-theme="light"] ::selection {
+    background-color: rgba(28, 25, 23, 0.1);
 }
 
 /* Header styles */
@@ -60,8 +175,12 @@ header {
     border-radius: 4px;
 }
 
+html[data-theme="light"] .version-badge {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
 header.scrolled {
-    background-color: rgba(28, 25, 23, 0.8);
+    background-color: var(--header-bg);
     box-shadow: 0 5px 20px var(--shadow-color);
     border-bottom: 1px solid var(--border-color);
 }
@@ -87,11 +206,18 @@ header.scrolled {
     border-radius: 12px;
     border: 2.5px solid #ffffff;
     overflow: hidden;
-    transition: transform 0.3s var(--animation-timing);
+    transition: transform 0.3s var(--animation-timing),
+                border-color 0.3s var(--animation-timing),
+                background-color 0.3s var(--animation-timing);
     background-color: #1c1917; /* Dark background to ensure icon visibility */
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+html[data-theme="light"] .logo-icon {
+    border: 2.5px solid #1c1917;  /* Use full border property instead of just border-color */
+    background-color: #FEF1DF;
 }
 
 .logo:hover .logo-icon {
@@ -113,6 +239,16 @@ main {
     width: 100%;
     max-width: 768px;
     margin: 0 auto;
+    color: var(--text-color);
+}
+
+/* Ensure synchronous transitions for specific texts */
+.container,
+.container p,
+.container .text-sync {
+    transition: 
+        color 0.35s var(--animation-timing),
+        opacity 0.35s var(--animation-timing);
 }
 
 h1 {
@@ -183,6 +319,10 @@ mark::after {
     z-index: -10;
 }
 
+html[data-theme="light"] mark::after {
+    background-color: #c570b1; /* Slightly brighter version for light mode */
+}
+
 @media (min-width: 768px) {
     mark::after {
         bottom: -0.5rem;
@@ -221,8 +361,15 @@ p {
     margin: 0 5px;
     overflow: hidden;
     background-color: #1c1917;
-    transition: transform 0.3s var(--animation-timing);
+    transition: transform 0.3s var(--animation-timing),
+                border-color 0.3s var(--animation-timing),
+                background-color 0.3s var(--animation-timing);
     padding: 0;
+}
+
+html[data-theme="light"] .app-icon-small {
+    border: 2px solid #1c1917;  /* Use full border property instead of just border-color */
+    background-color: #FEF1DF;
 }
 
 .app-icon-small img {
@@ -242,6 +389,10 @@ p {
     font-weight: 200; /* Lighter weight for the entire text */
 }
 
+html[data-theme="light"] .installation-instruction {
+    color: rgba(28, 25, 23, 0.8);
+}
+
 .app-icon {
     display: inline-flex;
     align-items: center;
@@ -259,9 +410,11 @@ p {
     padding: 1.75rem 0 2rem;
     border-radius: 1.5rem;
     border: 2px solid var(--border-color);
-    background-color: rgba(255, 255, 255, 0.03);
+    background-color: var(--card-bg);
     transition: transform 0.3s var(--animation-timing),
-                box-shadow 0.3s var(--animation-timing);
+                box-shadow 0.3s var(--animation-timing),
+                background-color 0.3s var(--animation-timing),
+                border-color 0.3s var(--animation-timing);
 }
 
 .download-card:hover {
@@ -294,6 +447,10 @@ p {
     color: #ffffff;
 }
 
+html[data-theme="light"] .app-name {
+    color: #1c1917;
+}
+
 .app-name-inline {
     font-weight: 600;
     margin-right: 4px;
@@ -317,11 +474,19 @@ em-2nd {
     margin-bottom: 0.25rem;
 }
 
+html[data-theme="light"] .app-requirement {
+    color: rgba(28, 25, 23, 0.6);
+}
+
 .app-file-info {
     display: inline-flex;
     align-items: center;
     font-weight: 600;
     color: rgba(255, 240, 223, 0.4);
+}
+
+html[data-theme="light"] .app-file-info {
+    color: rgba(28, 25, 23, 0.4);
 }
 
 .download-button {
@@ -333,19 +498,35 @@ em-2nd {
     font-size: 1.125rem;
     font-weight: 700;
     color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.05);
     transition: background-color 0.2s var(--animation-timing),
-                color 0.2s var(--animation-timing);
+                color 0.2s var(--animation-timing),
+                transform 0.2s var(--animation-timing),
+                box-shadow 0.2s var(--animation-timing);
+}
+
+html[data-theme="light"] .download-button {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: rgba(28, 25, 23, 0.7);
+    border-color: rgba(28, 25, 23, 0.1);
 }
 
 /* Remove card hover effect on button */
 .download-button:hover {
     background-color: var(--text-color);
     color: var(--background-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="light"] .download-button:hover {
+    background-color: #1c1917;
+    color: #FEF1DF;
 }
 
 /* Footer styling */
 footer {
-    background-color: #1c1917;
+    background-color: var(--background-color);
     padding-top: 0.125rem;
     padding-bottom: 0.75rem;
     width: 100%;
@@ -354,6 +535,7 @@ footer {
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
+    transition: background-color 0.3s var(--animation-timing);
 }
 
 .brand-watermark {
@@ -371,6 +553,11 @@ footer {
     padding: 0.5rem 1.5rem;
     margin: 0.5rem 0;
     box-sizing: border-box; /* Include padding in width calculation */
+    transition: background-color 0.3s var(--animation-timing);
+}
+
+html[data-theme="light"] .social-links {
+    background-color: rgba(0, 0, 0, 0.05);
 }
 
 /* Styling for individual social links */
@@ -389,13 +576,14 @@ footer {
     width: 1.75rem;
     height: 1.75rem;
     fill: var(--text-color);
+    transition: fill 0.3s var(--animation-timing);
 }
 
-/* Card styling for download box */
+/* Card styling for download box - this duplicate style is already addressed above, but keeping it for reference */
 .download-card {
-    background-color: rgba(255, 255, 255, 0.03);
+    background-color: var(--card-bg);
     border-radius: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-color);
     max-width: 320px;
     padding: 2rem;
     text-align: center;
@@ -403,6 +591,7 @@ footer {
     box-sizing: border-box; /* Include padding in width calculation */
 }
 
+/* This is a duplicate of the download button style above, but keeping it for reference */
 .download-button {
     background-color: rgba(255, 255, 255, 0.05);
     color: rgba(255, 255, 255, 0.6);
@@ -415,18 +604,21 @@ footer {
     display: inline-block; /* Better control of dimensions */
 }
 
-.download-button:hover {
-    background-color: var(--text-color);
-    color: var(--background-color);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+html[data-theme="light"] .download-button {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: rgba(28, 25, 23, 0.7);
+    border-color: rgba(28, 25, 23, 0.1);
 }
 
-/* Additional styles for the card content */
+/* Additional styles for the card content - duplicate styles handled above */
 .app-requirement {
     color: rgba(255, 255, 255, 0.5);
     font-size: 0.9rem;
     margin: 0.5rem 0;
+}
+
+html[data-theme="light"] .app-requirement {
+    color: rgba(28, 25, 23, 0.6);
 }
 
 .app-file-info {
@@ -438,12 +630,21 @@ footer {
     gap: 0.5rem;
 }
 
+html[data-theme="light"] .app-file-info {
+    color: rgba(28, 25, 23, 0.4);
+}
+
 .app-file-info .dot {
     width: 4px;
     height: 4px;
     background-color: rgba(255, 255, 255, 0.4);
     border-radius: 50%;
     display: inline-block;
+    transition: background-color 0.3s var(--animation-timing);
+}
+
+html[data-theme="light"] .app-file-info .dot {
+    background-color: rgba(28, 25, 23, 0.4);
 }
 
 /* Help text below download card */
@@ -456,6 +657,11 @@ p {
     margin: 0 auto 0.5rem;
     box-sizing: border-box; /* Include padding in width calculation */
     padding: 0 1rem;
+    transition: color 0.3s var(--animation-timing);
+}
+
+html[data-theme="light"] p {
+    color: rgba(28, 25, 23, 0.7);
 }
 
 /* Animations */
@@ -479,8 +685,18 @@ p {
     }
 }
 
-/* Add these styles to your CSS file to make the open-source highlight match Mac */
+/* Prevent re-running initial load animations during theme switch */
+body.theme-transitioning h1,
+body.theme-transitioning p,
+body.theme-transitioning mark,
+body.theme-transitioning .app-requirement,
+body.theme-transitioning .container {
+    animation-play-state: paused !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
 
+/* Add these styles to your CSS file to make the open-source highlight match Mac */
 .opensource-note {
     margin-top: 1rem;
     margin-bottom: 0.25rem;
@@ -488,6 +704,11 @@ p {
     text-align: center;
     color: rgba(255, 255, 255, 0.9);
     font-weight: 200;
+    transition: color 0.3s var(--animation-timing);
+}
+
+html[data-theme="light"] .opensource-note {
+    color: rgba(28, 25, 23, 0.9);
 }
 
 .highlight-opensource {
@@ -510,6 +731,11 @@ p {
     background-color: #9b4386;
     border-radius: 0.125rem;
     z-index: -10;
+    transition: background-color 0.3s var(--animation-timing);
+}
+
+html[data-theme="light"] .highlight-opensource::after {
+    background-color: #c570b1; /* Slightly brighter version for light mode */
 }
 
 /* Header content styles for the new layout */
@@ -529,8 +755,10 @@ p {
 .story-button {
     display: inline-flex;
     align-items: center;
-    padding: 0.5rem 1.25rem;
-    border-radius: 1rem;
+    justify-content: center;
+    height: 36px;
+    padding: 0 1.25rem;
+    border-radius: 18px;  /* Half the height */
     border: 1px solid var(--border-color);
     background-color: rgba(255, 255, 255, 0.05);
     color: rgba(255, 255, 255, 0.8);
@@ -540,14 +768,37 @@ p {
     transition: all 0.2s var(--animation-timing);
 }
 
+html[data-theme="light"] .story-button {
+    color: rgba(28, 25, 23, 0.8);
+    border-color: rgba(28, 25, 23, 0.2);
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
 .story-button:hover {
     background-color: var(--text-color);
     color: var(--background-color);
 }
 
+html[data-theme="light"] .story-button:hover {
+    background-color: #1c1917;
+    color: #FEF1DF;
+}
+
+/* Standardize all icon sizes across theme toggle and story button */
+.theme-toggle svg,
 .story-button svg {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.5px;
+    min-width: 18px;
+    min-height: 18px;
+    max-width: 18px;
+    max-height: 18px;
+    display: block;
+}
+
+/* Add consistent margin for the story button icon */
+.story-button svg {
     margin-right: 0.5rem;
 }
 
@@ -587,23 +838,29 @@ p {
     padding: 1rem;
 }
 
+html[data-theme="light"] #story-modal {
+    background-color: rgba(0, 0, 0, 0.65); /* Slightly more transparent in light mode */
+}
+
 #story-modal.visible {
     opacity: 1;
     visibility: visible;
 }
 
 .modal-content {
-    background-color: #262220;
+    background-color: var(--modal-bg);
     width: 100%;
     margin: auto;
     border-radius: 1rem;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 25px 50px var(--shadow-color);
     border: 1px solid var(--border-color);
     overflow: hidden;
     transform: translateY(20px);
     opacity: 0;
     transition: transform 0.5s var(--animation-timing),
-                opacity 0.5s var(--animation-timing);
+                opacity 0.5s var(--animation-timing),
+                background-color 0.3s var(--animation-timing),
+                border-color 0.3s var(--animation-timing);
     display: flex;
     flex-direction: column;
     
@@ -625,8 +882,10 @@ p {
     border-bottom: 1px solid var(--border-color);
     position: sticky;
     top: 0;
-    background-color: #262220;
+    background-color: var(--modal-bg);
     z-index: 2;
+    transition: background-color 0.3s var(--animation-timing),
+                border-color 0.3s var(--animation-timing);
 }
 
 .modal-title {
@@ -635,6 +894,8 @@ p {
     font-size: 1.1rem;
     font-weight: 700;
     margin: 0;
+    color: var(--text-color);
+    transition: color 0.3s var(--animation-timing);
 }
 
 .modal-title .app-icon-small {
@@ -655,9 +916,18 @@ p {
     transition: all 0.2s var(--animation-timing);
 }
 
+html[data-theme="light"] .close-button {
+    color: rgba(28, 25, 23, 0.6);
+}
+
 .close-button:hover {
     background-color: rgba(255, 255, 255, 0.1);
     color: rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="light"] .close-button:hover {
+    background-color: rgba(28, 25, 23, 0.1);
+    color: rgba(28, 25, 23, 0.9);
 }
 
 .close-button svg {
@@ -710,7 +980,13 @@ p {
     letter-spacing: -0.015em;
     margin: 0;
     padding-bottom: 15px; /* Add this line for better scrolling experience */
+    transition: color 0.3s var(--animation-timing);
 }
+
+html[data-theme="light"] #typing-text {
+    color: rgba(28, 25, 23, 0.9);
+}
+
 /* Hide modal by default */
 .hidden {
     display: none !important;
@@ -784,12 +1060,19 @@ p {
     margin-right: 0.15em; /* Small space between icon and "Mac" */
     position: relative;
     top: -0.05em; /* Slight vertical adjustment if needed */
+    transition: 
+        color 0.35s var(--animation-timing),
+        opacity 0.35s var(--animation-timing);
 }
 
 /* For Firefox */
 html {
     scrollbar-width: thin; /* Makes scrollbar thinner */
     scrollbar-color: #2a2623 transparent; /* Slightly brighter than background */
+}
+
+html[data-theme="light"] {
+    scrollbar-color: #d1c8c0 transparent;
 }
 
 /* For Webkit browsers (Chrome, Safari, Edge, Opera, Brave, Arc) */
@@ -807,7 +1090,89 @@ html::-webkit-scrollbar-thumb {
     border-radius: 10px; /* Rounded scrollbar */
 }
 
+html[data-theme="light"]::-webkit-scrollbar-thumb {
+    background: #d1c8c0;
+}
+
 /* Optional: Hover effect */
 html::-webkit-scrollbar-thumb:hover {
     background: #3a3531; /* A bit brighter on hover */
+}
+
+html[data-theme="light"]::-webkit-scrollbar-thumb:hover {
+    background: #bfb5ac; /* A bit darker on hover for light mode */
+}
+
+/* Theme toggle button styles */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 18px;  /* Match the story button */
+    background-color: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.8);
+    margin-right: 0.75rem;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s var(--animation-timing);
+}
+
+.theme-toggle:hover {
+    background-color: var(--text-color);
+    color: var(--background-color);
+}
+
+html[data-theme="light"] .theme-toggle {
+    background-color: rgba(0, 0, 0, 0.03);
+    color: rgba(28, 25, 23, 0.8);
+    border-color: rgba(28, 25, 23, 0.2);
+}
+
+html[data-theme="light"] .theme-toggle:hover {
+    background-color: #1c1917;
+    color: #FEF1DF;
+}
+
+/* Default state (dark mode) */
+.theme-toggle .moon-icon {
+    display: block;
+}
+
+.theme-toggle .sun-icon {
+    display: none;
+}
+
+/* Light mode overrides */
+html[data-theme="light"] .theme-toggle .moon-icon {
+    display: none;
+}
+
+html[data-theme="light"] .theme-toggle .sun-icon {
+    display: block;
+}
+
+@media (max-width: 640px) {
+    .theme-toggle, .story-button {
+        height: 32px;
+        border-radius: 16px;  /* Half the height */
+    }
+    
+    .theme-toggle {
+        width: 32px;
+        margin-right: 0.5rem;
+    }
+    
+    .story-button {
+        padding: 0 0.5rem;
+    }
+    
+    .story-button span {
+        display: none;
+    }
+    
+    .story-button svg {
+        margin-right: 0;
+    }
 }
