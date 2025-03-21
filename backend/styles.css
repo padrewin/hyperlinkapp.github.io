@@ -79,6 +79,18 @@ h1 .fa-apple {
         opacity 0.35s var(--animation-timing);
 }
 
+.installation-instruction,
+.installation-instruction em,
+.installation-instruction em-2nd,
+.installation-instruction .app-name-inline,
+.installation-instruction .app-icon-small {
+    transition: 
+        color 0.35s var(--animation-timing),
+        background-color 0.35s var(--animation-timing),
+        border-color 0.35s var(--animation-timing),
+        opacity 0.35s var(--animation-timing);
+}
+
 /* Ensure synchronous transitions for specific download section texts */
 .download-card .text-content,
 .download-card .text-highlight,
@@ -379,6 +391,12 @@ html[data-theme="light"] .app-icon-small {
     margin: 0;
 }
 
+.app-icon-small img {
+    transition: 
+        filter 0.35s var(--animation-timing),
+        opacity 0.35s var(--animation-timing);
+}
+
 .installation-instruction {
     text-align: center;
     color: rgba(255, 255, 255, 0.8);
@@ -387,6 +405,16 @@ html[data-theme="light"] .app-icon-small {
     margin: 1rem auto;
     max-width: 600px;
     font-weight: 200; /* Lighter weight for the entire text */
+}
+
+.installation-instruction br {
+    display: inline;
+    height: 0;
+}
+
+.installation-instruction em,
+.installation-instruction em em-2nd {
+    color: inherit;
 }
 
 html[data-theme="light"] .installation-instruction {
@@ -465,6 +493,10 @@ em {
 em-2nd {
     font-style: normal;
     font-weight: 500;
+    display: inline;
+    transition: 
+        color 0.35s var(--animation-timing),
+        opacity 0.35s var(--animation-timing);
 }
 
 .app-requirement {
