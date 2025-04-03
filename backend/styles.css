@@ -1220,18 +1220,29 @@ html[data-theme="light"] .theme-toggle .sun-icon {
     z-index: 5;
 }
 
-/* Example: a thin “I-beam” style blink like macOS text cursor */
-@keyframes blink-caret {
-    0%, 100% { opacity: 1; }
-    50%      { opacity: 0; }
+/* Default (light) theme caret */
+:root {
+    --caret-color: black;
+  }
+  
+  /* Dark theme override */
+  :root[data-theme="dark"] {
+    --caret-color: white;
   }
   
   .typing-caret {
     display: inline-block;
-    width: 3px;             /* How “thick” the caret appears */
-    height: 1em;            /* Match line-height or font-size for a typical text caret */
-    background-color: black; /* Caret color (use your text color if you prefer) */
-    vertical-align: middle; /* Keep it aligned with the text baseline */
+    width: 3px;
+    height: 1em;
+    /* Use the custom property that changes based on theme */
+    background-color: var(--caret-color);
+    vertical-align: middle;
     animation: blink-caret 1s infinite;
     margin-left: 1px;
   }
+  
+  @keyframes blink-caret {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0; }
+  }
+  
