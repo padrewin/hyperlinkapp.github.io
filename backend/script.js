@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
     console.clear();
 
     const spinnerFrames = ['|', '/', '-', '\\'];
@@ -49,9 +49,20 @@ document.addEventListener('DOMContentLoaded', function() {
         console.log('%c' + centerText('Happy to have you explore under the hood!'), subStyle);
         console.log('%c' + centerText('Find any interesting bugs?'), subStyle);
         console.log('%c' + centerText('You can report them on my GitHub or Discord'), subStyle);
-        
-        // Add a decorative divider
-        console.log('%c' + centerText('✨ ✨ ✨', 40), 'font-size: 16px; color: #fb923c;');
+
+        getTotalDownloads().then(total => {
+            if (total !== null) {
+                console.log(
+                    '%c' + centerText(`⬇️ Overall downloads: ${total}`, 40),
+                    'font-size: 16px; color: #00ff00;'
+                );
+            } else {
+                console.log('%c' + centerText('Could not retrieve download stats'), 
+                    'font-size: 16px; color: #fb923c;');
+            }
+
+            console.log('%c' + centerText('✨ ✨ ✨', 40), 'font-size: 16px; color: #fb923c;');
+        });
         
         // Header scroll effect
         const header = document.getElementById('header');
@@ -82,3 +93,26 @@ document.addEventListener('DOMContentLoaded', function() {
 
     }, 3000); 
 });
+
+/**
+ * Fetch total downloads from GitHub repository.
+ */
+async function getTotalDownloads() {
+    try {
+        const response = await fetch('https://api.github.com/repos/padrewin/Hyperlink/releases');
+        if (!response.ok) {
+            throw new Error("Couldn''t fetch GitHub status. Status: " + response.status);
+        }
+        const releases = await response.json();
+        let totalDownloads = 0;
+        for (const release of releases) {
+            for (const asset of release.assets) {
+                totalDownloads += asset.download_count;
+            }
+        }
+        return totalDownloads;
+    } catch (e) {
+        console.error('Error getting total number of downloads:', e);
+        return null;
+    }
+}
