@@ -8,8 +8,8 @@
     <item>
       <title>Version 1.0.5</title>
       <sparkle:releaseNotesLink>https://hyperlink.colddev.dev/updates/releasenotes/1.0.5.html</sparkle:releaseNotesLink>
-      <pubDate>Fri, 04 Jul 2025 09:50:22 +0000</pubDate>
-      <enclosure url="https://github.com/padrewin/Hyperlink/releases/download/1.0.5/Hyperlink.dmg" sparkle:version="105" sparkle:shortVersionString="1.0.5" length="6522521" type="application/octet-stream"/>
+      <pubDate>Fri, 04 Jul 2025 10:25:53 +0000</pubDate>
+      <enclosure url="https://github.com/padrewin/Hyperlink/releases/download/1.0.5/Hyperlink.dmg" sparkle:version="105" sparkle:shortVersionString="1.0.5" length="6527933" type="application/octet-stream"/>
     </item>
   </channel>
 </rss>
