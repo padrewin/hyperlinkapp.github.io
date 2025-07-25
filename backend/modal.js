@@ -15,10 +15,8 @@ function initStoryModal() {
 
     Moving from Arc browser to Safari, I missed the simple joy of instantly copying a URL with ⇧⌘C. This small feature had quietly woven itself into my daily rhythm.
     
-    Safari, despite its elegance, lacked this subtle convenience. Rather than adapt to its absence, I created a solution that would follow me across any browser.
-    
-    Hyperlink emerged as a bridge—a lightweight, unobtrusive tool bringing universal functionality to every browsing experience.
-    
+    I created a solution that would follow me across any browser.
+        
     Welcome to a new way of experiencing your <i class="fa-brands fa-apple"></i>Mac.`;
     
     // Calculate optimal modal size based on screen dimensions and content
