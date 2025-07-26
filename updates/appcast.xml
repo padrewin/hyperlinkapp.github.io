@@ -6,10 +6,10 @@
     <description>Update feed for Hyperlink</description>
     <language>en</language>
     <item>
-      <title>Version 1.0.5</title>
-      <sparkle:releaseNotesLink>https://hyperlink.colddev.dev/updates/releasenotes/1.0.5.html</sparkle:releaseNotesLink>
-      <pubDate>Fri, 04 Jul 2025 10:25:53 +0000</pubDate>
-      <enclosure url="https://github.com/padrewin/Hyperlink/releases/download/1.0.5/Hyperlink.dmg" sparkle:version="105" sparkle:shortVersionString="1.0.5" length="6527933" type="application/octet-stream"/>
+      <title>Version 1.0.6</title>
+      <sparkle:releaseNotesLink>https://hyperlink.colddev.dev/updates/releasenotes/1.0.6.html</sparkle:releaseNotesLink>
+      <pubDate>Sat, 26 Jul 2025 14:38:18 +0000</pubDate>
+      <enclosure url="https://github.com/padrewin/Hyperlink/releases/download/1.0.6/Hyperlink.dmg" sparkle:version="106" sparkle:shortVersionString="1.0.6" length="664" type="application/octet-stream"/>
     </item>
   </channel>
 </rss>
