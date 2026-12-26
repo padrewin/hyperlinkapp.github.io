@@ -105,7 +105,7 @@ function showTotalDownloads(total) {
     const note = document.getElementById('trusted-by');
     const count = document.getElementById('total-downloads');
     if (!note || !count || !total) return;
-    count.textContent = total.toLocaleString('en-US');
+    count.textContent = `${total.toLocaleString('en-US')} users`;
     note.hidden = false;
 }
 
