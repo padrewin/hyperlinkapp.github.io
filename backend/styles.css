@@ -767,6 +767,11 @@ html[data-theme="light"] .opensource-note {
     transition: background-color 0.3s var(--animation-timing);
 }
 
+/* No gap before the period */
+#trusted-by .highlight-opensource {
+    padding-right: 0;
+}
+
 html[data-theme="light"] .highlight-opensource::after {
     background-color: #c570b1; /* Slightly brighter version for light mode */
 }
