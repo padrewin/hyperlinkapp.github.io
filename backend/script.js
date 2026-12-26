@@ -1,6 +1,9 @@
 document.addEventListener('DOMContentLoaded', async function() {
     console.clear();
 
+    const totalDownloadsPromise = getTotalDownloads();
+    totalDownloadsPromise.then(showTotalDownloads);
+
     const spinnerFrames = ['|', '/', '-', '\\'];
     let frameIndex = 0;
 
@@ -50,7 +53,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         console.log('%c' + centerText('Find any interesting bugs?'), subStyle);
         console.log('%c' + centerText('You can report them on my GitHub or Discord'), subStyle);
 
-        getTotalDownloads().then(total => {
+        totalDownloadsPromise.then(total => {
             if (total !== null) {
                 console.log(
                     '%c' + centerText(`⬇️ Overall downloads: ${total}`, 40),
@@ -95,11 +98,24 @@ document.addEventListener('DOMContentLoaded', async function() {
 });
 
 /**
- * Fetch total downloads from GitHub repository.
+ * Show the download count in the open-source note.
+ * The text stays hidden if the count is unavailable.
+ */
+function showTotalDownloads(total) {
+    const note = document.getElementById('trusted-by');
+    const count = document.getElementById('total-downloads');
+    if (!note || !count || !total) return;
+    count.textContent = total.toLocaleString('en-US');
+    note.hidden = false;
+}
+
+/**
+ * Fetch total app downloads (DMG + ZIP) from GitHub repository.
+ * Other assets, like appcast.xml, are update checks and don't count.
  */
 async function getTotalDownloads() {
     try {
-        const response = await fetch('https://api.github.com/repos/padrewin/Hyperlink/releases');
+        const response = await fetch('https://api.github.com/repos/padrewin/Hyperlink/releases?per_page=100');
         if (!response.ok) {
             throw new Error("Couldn''t fetch GitHub status. Status: " + response.status);
         }
@@ -107,7 +123,9 @@ async function getTotalDownloads() {
         let totalDownloads = 0;
         for (const release of releases) {
             for (const asset of release.assets) {
-                totalDownloads += asset.download_count;
+                if (/\.(dmg|zip)$/i.test(asset.name)) {
+                    totalDownloads += asset.download_count;
+                }
             }
         }
         return totalDownloads;
